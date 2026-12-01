@@ -1,0 +1,107 @@
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Central de Utilidades</title>
+</head>
+<body>
+
+    <div class="pagina">
+        <header>
+            <div class="header-conteudo">
+                <div class="header-esquerda">
+                    <h1>Central de<br>Utilidades</h1>
+                    <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+                </div>
+
+                <!-- Ilustração -->
+                <div class="header-direita">
+                    <div class="janela-fundo">
+                        <div class="janela-topo">
+                            <span class="ponto-verde"></span>
+                            <span class="linha-cinza"></span>
+                            <div class="mini-icones">
+                                <span>📊</span>
+                                <span>📈</span>
+                            </div>
+                        </div>
+
+                        <div class="cartao-flutuante">
+                            <div class="info-resultado">
+                                <span class="label-res">Resultado:</span>
+                                <strong class="valor-res">R$ 170,00</strong>
+                                <span class="sub-res">Preço Final</span>
+                            </div>
+                            <div class="selo-check">✓</div>
+                        </div>
+
+                        <div class="janela-base">
+                            <span class="icone-base">📊</span>
+                            <div class="barra-progresso"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu com a faixa branca contínua e destaque dourado -->
+            <nav class="menu-barra">
+                <ul>
+                    <li><a href="#" class="ativo">Início</a></li>
+                    <li><a href="#ferramentas">Ferramentas</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="ferramentas" class="grade-ferramentas">
+            <article class="cartao">
+                <div class="cabecalho-cartao">
+                    <span class="icone">%</span>
+                    <h2>Calculadora de Descontos</h2>
+                </div>
+                <p>Descubra o valor economizado e o preço final de um produto após o desconto.</p>
+                <button onclick="calculadoraDescontos()">Calcular Desconto</button>
+            </article>
+
+            <article class="cartao">
+                <div class="cabecalho-cartao">
+                    <span class="icone">💳</span>
+                    <h2>Calculadora de Parcelas</h2>
+                </div>
+                <p>Calcule o valor de cada parcela de uma compra sem juros.</p>
+                <button onclick="calculadoraParcelas()">Calcular Parcelas</button>
+            </article>
+
+            <article class="cartao">
+                <div class="cabecalho-cartao">
+                    <span class="icone">📊</span>
+                    <h2>Simulador de Investimentos</h2>
+                </div>
+                <p>Simule o crescimento de um investimento com aportes mensais e rendimento.</p>
+                <button onclick="simuladorInvestimentos()">Simular Investimento</button>
+            </article>
+
+            <article class="cartao">
+                <div class="cabecalho-cartao">
+                    <span class="icone">👥</span>
+                    <h2>Divisor de Despesas</h2>
+                </div>
+                <p>Some diferentes despesas e descubra quanto cada pessoa deverá pagar.</p>
+                <button onclick="divisorDespesas()">Dividir Despesas</button>
+            </article>
+        </main>
+
+        <footer id="sobre">
+            <p>© 2026 - Central de Utilidades</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
