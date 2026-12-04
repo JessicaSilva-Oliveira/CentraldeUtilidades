@@ -19,6 +19,15 @@ function solicitarNumero(mensagem) {
   return numero;
 }
 
+// Lê e valida um texto não vazio no prompt()
+function solicitarTexto(mensagem) {
+  const entrada = prompt(mensagem);
+  if (entrada === null) {
+    return null;
+  }
+  return entrada.trim();
+}
+
 // a) Calculadora de Descontos
 function calcularPrecoFinal(precoOriginal, percentualDesconto) {
   const valorDesconto = precoOriginal * (percentualDesconto / 100);
@@ -94,8 +103,8 @@ function simularInvestimento(valorInicial, aporteMensal, taxaMensal, meses) {
   const taxaDecimal = taxaMensal / 100;
 
   for (let mes = 1; mes <= meses; mes++) {
-    saldo = saldo + saldo * taxaDecimal; 
-    saldo = saldo + aporteMensal; 
+    saldo = saldo + saldo * taxaDecimal;
+    saldo = saldo + aporteMensal;
   }
 
   const totalInvestido = valorInicial + aporteMensal * meses;
@@ -146,29 +155,78 @@ function simuladorInvestimentos() {
   );
 }
 
-// d) Divisor de Despesas (laço do...while)
+// d) Divisor de Despesas (array de objetos)
+function criarObjetoDespesa(descricao, valor) {
+  return {
+    descricao: descricao,
+    valor: valor,
+  };
+}
+
+function calcularTotalDespesas(listaDespesas) {
+  let total = 0;
+  for (let i = 0; i < listaDespesas.length; i++) {
+    total += listaDespesas[i].valor;
+  }
+  return total;
+}
+
 function dividirDespesas(totalDespesas, quantidadePessoas) {
   return totalDespesas / quantidadePessoas;
 }
 
+function formatarDetalhamentoDespesas(listaDespesas) {
+  let detalhes = "";
+  for (let i = 0; i < listaDespesas.length; i++) {
+    detalhes += `- ${listaDespesas[i].descricao}: ${formatarMoeda(listaDespesas[i].valor)}\n`;
+  }
+  return detalhes;
+}
+
 function divisorDespesas() {
-  let totalDespesas = 0;
-  let valorDespesa = 0;
+  const despesas = [];
+  let cadastrarNova = true;
 
-  do {
-    const entrada = solicitarNumero("Digite o valor da despesa (ou 0 para encerrar):");
-    if (entrada === null) return;
+  while (cadastrarNova) {
+    const descricao = solicitarTexto("Digite a descrição da despesa:");
+    if (descricao === null) return;
 
-    if (Number.isNaN(entrada) || entrada < 0) {
-      alert("Valor inválido! Digite um número maior ou igual a zero.");
-      valorDespesa = -1; 
-    } else {
-      valorDespesa = entrada;
-      totalDespesas += valorDespesa;
+    if (descricao === "") {
+      alert("Descrição inválida! Informe uma descrição para a despesa.");
+      continue;
     }
-  } while (valorDespesa !== 0);
 
-  if (totalDespesas <= 0) {
+    const valorDespesa = solicitarNumero(`Digite o valor da despesa "${descricao}" (R$):`);
+    if (valorDespesa === null) return;
+
+    if (Number.isNaN(valorDespesa) || valorDespesa <= 0) {
+      alert("Valor inválido! Digite um número maior que zero.");
+      continue;
+    }
+
+    despesas.push(criarObjetoDespesa(descricao, valorDespesa));
+
+    while (true) {
+      const resposta = solicitarTexto("Deseja adicionar outra despesa? (sim/não)");
+      if (resposta === null) {
+        cadastrarNova = false;
+        break;
+      }
+
+      const respostaLimpa = resposta.toLowerCase();
+      if (respostaLimpa === "sim" || respostaLimpa === "s") {
+        cadastrarNova = true;
+        break;
+      } else if (respostaLimpa === "não" || respostaLimpa === "nao" || respostaLimpa === "n") {
+        cadastrarNova = false;
+        break;
+      } else {
+        alert("Resposta inválida! Digite 'sim' ou 'não'.");
+      }
+    }
+  }
+
+  if (despesas.length === 0) {
     alert("Nenhuma despesa válida foi informada.");
     return;
   }
@@ -185,20 +243,23 @@ function divisorDespesas() {
     return;
   }
 
+  const totalDespesas = calcularTotalDespesas(despesas);
   const valorPorPessoa = dividirDespesas(totalDespesas, quantidadePessoas);
+  const detalhamento = formatarDetalhamentoDespesas(despesas);
 
   alert(
-    "Divisor de Despesas\n" +
-      "Total das despesas: " + formatarMoeda(totalDespesas) + "\n" +
+    "Divisor de Despesas\n\n" +
+      "Despesas cadastradas:\n" +
+      detalhamento +
+      "\nTotal das despesas: " + formatarMoeda(totalDespesas) + "\n" +
       "Quantidade de pessoas: " + quantidadePessoas + "\n" +
       "Valor por pessoa: " + formatarMoeda(valorPorPessoa)
   );
 }
 
-
 function menuPrincipal() {
   const escolha = prompt(
-    "Central de Utilidades - Etapa 1\n" +
+    "Central de Utilidades - Etapa 2\n" +
       "1 - Calculadora de descontos\n" +
       "2 - Calculadora de parcelas\n" +
       "3 - Simulador de investimentos\n" +
@@ -230,4 +291,6 @@ function menuPrincipal() {
   }
 }
 
-//menuPrincipal();
+//window.addEventListener("DOMContentLoaded", () => {
+  //menuPrincipal();
+//});
