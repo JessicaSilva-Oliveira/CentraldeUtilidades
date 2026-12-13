@@ -1,5 +1,4 @@
-</body>
-</html><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -60,44 +59,138 @@
         </header>
 
         <main id="ferramentas" class="grade-ferramentas">
+            <!-- 1. Calculadora de Descontos -->
             <article class="cartao">
                 <div class="cabecalho-cartao">
                     <span class="icone">%</span>
                     <h2>Calculadora de Descontos</h2>
                 </div>
                 <p>Descubra o valor economizado e o preço final de um produto após o desconto.</p>
-                <button onclick="calculadoraDescontos()">Calcular Desconto</button>
+
+                <form id="form-desconto" class="formulario-ferramenta">
+                    <div class="campo">
+                        <label for="preco-original">Preço original (R$)</label>
+                        <input type="number" id="preco-original" step="0.01" placeholder="Ex: 200.00">
+                    </div>
+                    <div class="campo">
+                        <label for="percentual-desconto">Percentual de desconto (%)</label>
+                        <input type="number" id="percentual-desconto" step="0.01" placeholder="Ex: 15">
+                    </div>
+                    <button type="submit">Calcular Desconto</button>
+                </form>
+
+                <p id="msg-desconto" class="mensagem-erro" aria-live="polite"></p>
+                <div id="resultado-desconto" class="area-resultado"></div>
             </article>
 
+            <!-- 2. Calculadora de Parcelas -->
             <article class="cartao">
                 <div class="cabecalho-cartao">
                     <span class="icone">💳</span>
                     <h2>Calculadora de Parcelas</h2>
                 </div>
                 <p>Calcule o valor de cada parcela de uma compra sem juros.</p>
-                <button onclick="calculadoraParcelas()">Calcular Parcelas</button>
+
+                <form id="form-parcelas" class="formulario-ferramenta">
+                    <div class="campo">
+                        <label for="valor-total-compra">Valor total da compra (R$)</label>
+                        <input type="number" id="valor-total-compra" step="0.01" placeholder="Ex: 600.00">
+                    </div>
+                    <div class="campo">
+                        <label for="quantidade-parcelas">Quantidade de parcelas</label>
+                        <input type="number" id="quantidade-parcelas" step="1" placeholder="Ex: 6">
+                    </div>
+                    <button type="submit">Calcular Parcelas</button>
+                </form>
+
+                <p id="msg-parcelas" class="mensagem-erro" aria-live="polite"></p>
+                <div id="resultado-parcelas" class="area-resultado"></div>
             </article>
 
+            <!-- 3. Simulador de Investimentos -->
             <article class="cartao">
                 <div class="cabecalho-cartao">
                     <span class="icone">📊</span>
                     <h2>Simulador de Investimentos</h2>
                 </div>
                 <p>Simule o crescimento de um investimento com aportes mensais e rendimento.</p>
-                <button onclick="simuladorInvestimentos()">Simular Investimento</button>
+
+                <form id="form-investimento" class="formulario-ferramenta">
+                    <div class="campo">
+                        <label for="valor-inicial">Valor inicial (R$)</label>
+                        <input type="number" id="valor-inicial" step="0.01" placeholder="Ex: 1000.00">
+                    </div>
+                    <div class="campo">
+                        <label for="aporte-mensal">Aporte mensal (R$)</label>
+                        <input type="number" id="aporte-mensal" step="0.01" placeholder="Ex: 200.00">
+                    </div>
+                    <div class="campo">
+                        <label for="taxa-mensal">Taxa de rendimento mensal (%)</label>
+                        <input type="number" id="taxa-mensal" step="0.01" placeholder="Ex: 0.8">
+                    </div>
+                    <div class="campo">
+                        <label for="meses-investimento">Período (meses)</label>
+                        <input type="number" id="meses-investimento" step="1" placeholder="Ex: 12">
+                    </div>
+                    <button type="submit">Simular Investimento</button>
+                </form>
+
+                <p id="msg-investimento" class="mensagem-erro" aria-live="polite"></p>
+                <div id="resultado-investimento" class="area-resultado"></div>
             </article>
 
+            <!-- 4. Divisor de Despesas -->
             <article class="cartao">
                 <div class="cabecalho-cartao">
                     <span class="icone">👥</span>
                     <h2>Divisor de Despesas</h2>
                 </div>
                 <p>Some diferentes despesas e descubra quanto cada pessoa deverá pagar.</p>
-                <button onclick="divisorDespesas()">Dividir Despesas</button>
+
+                <div class="campo">
+                    <label for="quantidade-pessoas">Quantidade de pessoas</label>
+                    <input type="number" id="quantidade-pessoas" step="1" min="1" value="2">
+                </div>
+
+                <form id="form-despesa" class="formulario-ferramenta">
+                    <div class="campo">
+                        <label for="descricao-despesa">Descrição da despesa</label>
+                        <input type="text" id="descricao-despesa" placeholder="Ex: Mercado, Pizza...">
+                    </div>
+                    <div class="campo">
+                        <label for="valor-despesa">Valor da despesa (R$)</label>
+                        <input type="number" id="valor-despesa" step="0.01" placeholder="Ex: 120.00">
+                    </div>
+                    <button type="submit">Adicionar Despesa</button>
+                </form>
+
+                <p id="msg-divisor" class="mensagem-erro" aria-live="polite"></p>
+
+                <div class="lista-container">
+                    <h3>Despesas cadastradas</h3>
+                    <ul id="lista-despesas" class="lista-despesas"></ul>
+                </div>
+
+                <div id="resultado-divisor" class="area-resultado">
+                    <p><strong>Total das despesas:</strong> R$ 0,00</p>
+                    <p><strong>Quantidade de pessoas:</strong> 2</p>
+                    <p><strong>Valor por pessoa:</strong> R$ 0,00</p>
+                </div>
             </article>
         </main>
 
-        <footer id="sobre">
+        <section id="sobre" class="secao-sobre">
+            <div class="cartao">
+                <div class="cabecalho-cartao">
+                    <span class="icone">ℹ️</span>
+                    <h2>Sobre a Central de Utilidades</h2>
+                </div>
+                <p>A Central de Utilidades reúne quatro ferramentas práticas para cálculos do dia a dia: descontos, parcelamento sem juros, simulação de investimentos com aportes mensais e divisão de despesas entre participantes.</p>
+                <p>Desenvolvida como Projeto Integrador de Programação Web I, esta etapa evoluiu o sistema para uma interface web interativa com manipulação do DOM, eventos, validação de formulários e atualização dinâmica sem uso de <code>prompt()</code> ou <code>alert()</code>.</p>
+            </div>
+        </section>
+
+        <footer>
             <p>© 2026 - Central de Utilidades</p>
         </footer>
     </div>
